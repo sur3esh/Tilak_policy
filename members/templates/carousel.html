@@ -1,0 +1,86 @@
+{% load static %}
+<!-- 6 Slide Carousel -->
+<div id="insuranceCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#insuranceCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#insuranceCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#insuranceCarousel" data-bs-slide-to="2"></button>
+        <button type="button" data-bs-target="#insuranceCarousel" data-bs-slide-to="3"></button>
+        <button type="button" data-bs-target="#insuranceCarousel" data-bs-slide-to="4"></button>
+        <button type="button" data-bs-target="#insuranceCarousel" data-bs-slide-to="5"></button>
+    </div>
+
+    <div class="carousel-inner">
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+            <img src="{% static 'images/image1.jpg' %}" alt="Secure Your Family's Future" class="d-block w-100">
+            <div class="carousel-caption">
+                <h2>Secure Your Family's Future</h2>
+                <p>Life insurance that provides financial security and peace of mind for your loved ones. Trusted by millions of Indians.</p>
+                <a href="#" class="btn">Explore Plans</a>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+            <img src="{% static 'images/image2.jpg' %}" alt="Comprehensive Health Coverage" class="d-block w-100">
+            <div class="carousel-caption">
+                <h2>Comprehensive Health Coverage</h2>
+                <p>Protect yourself and your family against rising medical costs with our affordable health insurance plans.</p>
+                <a href="#" class="btn">View Health Plans</a>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+            <img src="{% static 'images/image3.jpg' %}" alt="Plan for Your Child's Education" class="d-block w-100">
+            <div class="carousel-caption">
+                <h2>Plan for Your Child's Education</h2>
+                <p>Secure your child's future with education plans that guarantee funds when they need it the most.</p>
+                <a href="#" class="btn">Child Plans</a>
+            </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="carousel-item">
+            <img src="{% static 'images/image4.jpg' %}" alt="Retirement Planning Solutions" class="d-block w-100">
+            <div class="carousel-caption">
+                <h2>Retirement Planning Solutions</h2>
+                <p>Enjoy a worry-free retirement with our pension plans that provide regular income after retirement.</p>
+                <a href="#" class="btn">Pension Plans</a>
+            </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="carousel-item">
+            <img src="{% static 'images/image5.jpg' %}" alt="Term Insurance at Affordable Rates" class="d-block w-100">
+            <div class="carousel-caption">
+                <h2>Term Insurance at Affordable Rates</h2>
+                <p>High coverage life insurance at premium rates that fit your budget. Get insured in just 10 minutes.</p>
+                <a href="#" class="btn">Calculate Premium</a>
+            </div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="carousel-item">
+            <img src="{% static 'images/image6.jpg' %}" alt="24/7 Customer Support" class="d-block w-100">
+            <div class="carousel-caption">
+                <h2>24/7 Customer Support</h2>
+                <p>Our dedicated customer service team is always ready to assist you with claims, queries, and policy details.</p>
+                <a href="#" class="btn">Contact Support</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carousel Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#insuranceCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#insuranceCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+

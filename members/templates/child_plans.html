@@ -1,0 +1,653 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child Plans - Tilak Life Insurance</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        .child-section {
+            padding: 60px 0;
+            background: white;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #ff9ff3 0%, #f368e0 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 3rem;
+        }
+        .feature-card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .plan-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            height: 100%;
+        }
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 40px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -22px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+        }
+        .benefit-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #ff9ff3;
+        }
+        .faq-item {
+            border-left: 4px solid #a8e6cf;
+            background: #f8f9fa;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+        .text-primary { color: #667eea !important; }
+        .text-success { color: #28a745 !important; }
+        .text-info { color: #17a2b8 !important; }
+        .text-warning { color: #ffc107 !important; }
+        .text-pink { color: #ff9ff3 !important; }
+        .bg-light-primary { background-color: #e3f2fd !important; }
+        .btn-primary {
+            background-color: #667eea;
+            border-color: #667eea;
+        }
+        .btn-primary:hover {
+            background-color: #5a67d8;
+            border-color: #5a67d8;
+        }
+        .btn-pink {
+            background-color: #ff9ff3;
+            border-color: #ff9ff3;
+            color: #333;
+        }
+        .btn-pink:hover {
+            background-color: #f368e0;
+            border-color: #f368e0;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    {% include 'header.html' %}
+
+    <!-- Navigation -->
+    {% include 'navigation.html' %}
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">
+                        <i class="fas fa-child"></i> Child Plans
+                    </h1>
+                    <p class="lead mb-4">
+                        Secure your child's future with comprehensive plans that combine savings, protection, and education funding. Give your child the gift of financial security.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 mb-4">
+                        <div class="bg-white bg-opacity-20 rounded-pill px-3 py-2">
+                            <i class="fas fa-graduation-cap"></i> Education Planning
+                        </div>
+                        <div class="bg-white bg-opacity-20 rounded-pill px-3 py-2">
+                            <i class="fas fa-ring"></i> Marriage Planning
+                        </div>
+                        <div class="bg-white bg-opacity-20 rounded-pill px-3 py-2">
+                            <i class="fas fa-shield-alt"></i> Complete Protection
+                        </div>
+                    </div>
+                    <button class="btn btn-light btn-lg me-3" onclick="window.location.href='/premium-calculator/'">
+                        <i class="fas fa-calculator"></i> Calculate Premium
+                    </button>
+                    <button class="btn btn-outline-light btn-lg" onclick="applyForChildPlan()">
+                        <i class="fas fa-file-signature"></i> Secure Future
+                    </button>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <img src="{% static 'images/child-plans-hero.png' %}" alt="Child Plans" class="img-fluid" style="max-height: 300px;" onerror="this.src='https://via.placeholder.com/400x300/ff9ff3/ffffff?text=Child+Plans'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What are Child Plans -->
+    <section class="child-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">
+                        <i class="fas fa-question-circle"></i> What are Child Plans?
+                    </h2>
+                    <p class="lead text-muted">Investing in your child's tomorrow, today</p>
+                </div>
+            </div>
+
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h3 class="text-primary mb-3">Future-Ready Financial Planning</h3>
+                    <p class="mb-3">
+                        Child plans are specially designed insurance products that help parents build a secure financial future for their children. These plans combine savings, investment, and life insurance to ensure your child has funds for education, marriage, and other life goals.
+                    </p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i> <strong>Education Funding:</strong> Secure funds for higher education</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i> <strong>Marriage Planning:</strong> Financial support for marriage expenses</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i> <strong>Life Protection:</strong> Coverage for parents during accumulation</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i> <strong>Tax Benefits:</strong> Premiums deductible under Section 80C</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <div class="bg-light-primary rounded-3 p-4">
+                        <h5 class="text-primary mb-3">
+                            <i class="fas fa-lightbulb"></i> How Child Plans Work
+                        </h5>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <h6 class="text-primary">Child's Early Years</h6>
+                                <p class="small mb-0">Parents pay affordable premiums while child grows</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h6 class="text-primary">Education Phase</h6>
+                                <p class="small mb-0">Funds available for school/college education</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h6 class="text-primary">Higher Education</h6>
+                                <p class="small mb-0">Major payouts for professional courses abroad</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h6 class="text-primary">Marriage & Settlement</h6>
+                                <p class="small mb-0">Final corpus for marriage and financial independence</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Types of Child Plans -->
+    <section class="bg-light py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">
+                        <i class="fas fa-list"></i> Types of Child Plans
+                    </h2>
+                    <p class="lead text-muted">Choose the perfect plan for your child's bright future</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="plan-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-graduation-cap fa-2x me-3"></i>
+                            <h5 class="mb-0">Child Education Plan</h5>
+                        </div>
+                        <p class="mb-3">Dedicated plan for funding your child's education from school to higher studies, including professional courses abroad.</p>
+                        <div class="row text-center mb-3">
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">18-25</h6>
+                                    <small>Years Term</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">₹5-20L</h6>
+                                    <small>Sum Assured</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">Milestones</h6>
+                                    <small>Payouts</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-success">Education Focused</span>
+                            <button class="btn btn-light btn-sm" onclick="learnMore('Child Education')">
+                                <i class="fas fa-info-circle"></i> Learn More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <div class="plan-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-ring fa-2x me-3"></i>
+                            <h5 class="mb-0">Child Marriage Plan</h5>
+                        </div>
+                        <p class="mb-3">Comprehensive plan that builds corpus for marriage expenses while providing life coverage and regular income benefits.</p>
+                        <div class="row text-center mb-3">
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">20-25</h6>
+                                    <small>Years Term</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">₹10-30L</h6>
+                                    <small>Sum Assured</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">Lump Sum</h6>
+                                    <small>Maturity</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-info">Marriage Ready</span>
+                            <button class="btn btn-light btn-sm" onclick="learnMore('Child Marriage')">
+                                <i class="fas fa-info-circle"></i> Learn More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <div class="plan-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-seedling fa-2x me-3"></i>
+                            <h5 class="mb-0">Child Savings Plan</h5>
+                        </div>
+                        <p class="mb-3">Balanced savings plan with guaranteed returns, ideal for building a strong financial foundation for your child's future.</p>
+                        <div class="row text-center mb-3">
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">15-20</h6>
+                                    <small>Years Term</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">₹3-15L</h6>
+                                    <small>Sum Assured</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">Guaranteed</h6>
+                                    <small>Returns</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-warning text-dark">Savings Focused</span>
+                            <button class="btn btn-light btn-sm" onclick="learnMore('Child Savings')">
+                                <i class="fas fa-info-circle"></i> Learn More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <div class="plan-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-shield-alt fa-2x me-3"></i>
+                            <h5 class="mb-0">Child Protection Plan</h5>
+                        </div>
+                        <p class="mb-3">Comprehensive protection plan with waiver of premium benefit if parent passes away, ensuring continued coverage for child.</p>
+                        <div class="row text-center mb-3">
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">18-25</h6>
+                                    <small>Years Term</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">₹5-25L</h6>
+                                    <small>Sum Assured</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">Waiver</h6>
+                                    <small>Benefit</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-danger">Full Protection</span>
+                            <button class="btn btn-light btn-sm" onclick="learnMore('Child Protection')">
+                                <i class="fas fa-info-circle"></i> Learn More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits of Child Plans -->
+    <section class="child-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">
+                        <i class="fas fa-star"></i> Benefits of Child Plans
+                    </h2>
+                    <p class="lead text-muted">Invest in your child's future with confidence</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card card p-4 text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-graduation-cap fa-3x text-primary"></i>
+                        </div>
+                        <h5 class="card-title">Education Security</h5>
+                        <p class="card-text">Guaranteed funds for school, college, and higher education including professional courses abroad.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card card p-4 text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-shield-alt fa-3x text-success"></i>
+                        </div>
+                        <h5 class="card-title">Complete Protection</h5>
+                        <p class="card-text">Life insurance coverage for parents with premium waiver benefit ensuring continued plan benefits.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card card p-4 text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-balance-scale fa-3x text-info"></i>
+                        </div>
+                        <h5 class="card-title">Tax Benefits</h5>
+                        <p class="card-text">Premiums paid qualify for tax deduction under Section 80C. Maturity proceeds are tax-free.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card card p-4 text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-chart-line fa-3x text-warning"></i>
+                        </div>
+                        <h5 class="card-title">Long-term Savings</h5>
+                        <p class="card-text">Systematic investment approach with compound growth, building substantial wealth over time.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card card p-4 text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-gift fa-3x text-danger"></i>
+                        </div>
+                        <h5 class="card-title">Gift for Future</h5>
+                        <p class="card-text">The best gift you can give your child - financial independence and security for life.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card card p-4 text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-heart fa-3x text-pink"></i>
+                        </div>
+                        <h5 class="card-title">Peace of Mind</h5>
+                        <p class="card-text">Sleep peacefully knowing your child's future education, marriage, and financial needs are secure.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Calculator Section -->
+    <section class="bg-light py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">
+                        <i class="fas fa-calculator"></i> Premium Calculator
+                    </h2>
+                    <p class="lead text-muted">Calculate how much you need to invest for your child's future</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8 mb-4">
+                    <div class="plan-card">
+                        <h4 class="mb-3">Child Plan Premium Examples</h4>
+                        <div class="table-responsive">
+                            <table class="table table-light">
+                                <thead>
+                                    <tr>
+                                        <th>Child Age</th>
+                                        <th>Annual Premium</th>
+                                        <th>Sum Assured</th>
+                                        <th>Maturity Amount*</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>0-5 years</td>
+                                        <td>₹15,000</td>
+                                        <td>₹5,00,000</td>
+                                        <td>₹12,50,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>6-10 years</td>
+                                        <td>₹12,000</td>
+                                        <td>₹5,00,000</td>
+                                        <td>₹10,00,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>11-15 years</td>
+                                        <td>₹10,000</td>
+                                        <td>₹5,00,000</td>
+                                        <td>₹7,50,000</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="mt-3">
+                            <small class="text-white-50">
+                                *Approximate maturity amounts including bonuses. Actual amounts may vary based on plan performance and bonus rates.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="benefit-item">
+                        <h6 class="text-pink mb-2">
+                            <i class="fas fa-lightbulb"></i> Investment Tip
+                        </h6>
+                        <p class="small mb-0">Start early! Even small monthly investments can grow into substantial amounts due to compounding effect.</p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <h6 class="text-pink mb-2">
+                            <i class="fas fa-chart-pie"></i> Power of Compounding
+                        </h6>
+                        <p class="small mb-0">₹10,000 invested monthly at 8% returns becomes ₹1.5 crores in 20 years. Time is your biggest ally!</p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <h6 class="text-pink mb-2">
+                            <i class="fas fa-shield-alt"></i> Risk Cover
+                        </h6>
+                        <p class="small mb-0">While your money grows, you have life insurance coverage ensuring your child's future remains secure.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="child-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">
+                        <i class="fas fa-question-circle"></i> Frequently Asked Questions
+                    </h2>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="faq-item">
+                        <h6 class="text-primary mb-2">Can I buy child plan for newborn?</h6>
+                        <p class="small mb-0">Yes, you can buy child plans for newborns. In fact, starting early ensures longer investment period and better returns through compounding.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h6 class="text-primary mb-2">What if parent passes away?</h6>
+                        <p class="small mb-0">Most child plans offer premium waiver benefit. If parent passes away, future premiums are waived and plan continues with full benefits.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h6 class="text-primary mb-2">When does child get the money?</h6>
+                        <p class="small mb-0">Money is typically paid out at important milestones like 18th birthday, 21st birthday, and marriage. Some plans allow partial withdrawals for education.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="faq-item">
+                        <h6 class="text-primary mb-2">Can I change nominee later?</h6>
+                        <p class="small mb-0">Yes, you can change the nominee, but typically only the child can be the nominee. Some plans allow changing to spouse or other family members.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h6 class="text-primary mb-2">Are child plans taxable?</h6>
+                        <p class="small mb-0">Premiums are tax-deductible under Section 80C. Maturity proceeds are tax-free under Section 10(10D). No tax on withdrawals for education.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h6 class="text-primary mb-2">Can I surrender child plan?</h6>
+                        <p class="small mb-0">Yes, but surrender is not recommended. Surrender value is low initially but increases over time. Consider it only in extreme financial emergencies.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="bg-pink text-white py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h3 class="mb-3">Give Your Child the Gift of a Secure Future</h3>
+                    <p class="mb-4">Start investing today for tomorrow's dreams. Education, marriage, and financial independence await your child.</p>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <button class="btn btn-light btn-lg w-100" onclick="applyForChildPlan()">
+                                <i class="fas fa-file-signature"></i> Secure Future
+                            </button>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <button class="btn btn-outline-light btn-lg w-100" onclick="window.location.href='/customer-service/'">
+                                <i class="fas fa-phone"></i> Talk to Expert
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <i class="fas fa-child fa-5x opacity-75"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Tilak Life Insurance</h5>
+                    <p>Life Insurance Corporation of India</p>
+                    <p>Securing children's future</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p><i class="fas fa-phone"></i> 1800-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> support@tilaklifeinsurance.com</p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2024 Tilak Life Insurance. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function applyForChildPlan() {
+            alert(`Child Plan Application\n\nThank you for securing your child's future!\n\nPlease provide the following details:\n• Child's Full Name & Date of Birth\n• Parent/Guardian Details\n• Investment Amount\n• Preferred Plan Type\n• Education Goals\n\nContact us at:\n📞 1800-123-4567\n📧 support@tilaklifeinsurance.com\n\nOur child planning advisor will help you choose the perfect plan for your child's bright future.`);
+        }
+
+        function learnMore(planType) {
+            let info = "";
+            switch(planType) {
+                case 'Child Education':
+                    info = "Child Education Plan: Comprehensive education funding from kindergarten to postgraduate studies. Includes milestones payouts for school, college, and professional courses.";
+                    break;
+                case 'Child Marriage':
+                    info = "Child Marriage Plan: Focused on building marriage corpus with life protection. Ensures your child has financial freedom for marriage and early settlement.";
+                    break;
+                case 'Child Savings':
+                    info = "Child Savings Plan: Balanced approach combining guaranteed returns with life protection. Ideal for conservative parents seeking steady growth.";
+                    break;
+                case 'Child Protection':
+                    info = "Child Protection Plan: Maximum protection with premium waiver. If parents pass away, plan continues and child gets full benefits without paying future premiums.";
+                    break;
+            }
+            alert(`${planType}\n\n${info}\n\nContact us for detailed plan information and personalized recommendations!`);
+        }
+    </script>
+</body>
+</html>

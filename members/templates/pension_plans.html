@@ -1,0 +1,614 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pension Plans - Tilak Life Insurance</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        .pension-section {
+            padding: 60px 0;
+            background: white;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 3rem;
+        }
+        .feature-card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .plan-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            height: 100%;
+        }
+        .comparison-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .comparison-header {
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        .benefit-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #17a2b8;
+        }
+        .faq-item {
+            border-left: 4px solid #6f42c1;
+            background: #f8f9fa;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+        .text-primary { color: #007bff !important; }
+        .text-success { color: #28a745 !important; }
+        .text-info { color: #17a2b8 !important; }
+        .text-warning { color: #ffc107 !important; }
+        .bg-light-primary { background-color: #e3f2fd !important; }
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+        .btn-info {
+            background-color: #17a2b8;
+            border-color: #17a2b8;
+        }
+        .btn-info:hover {
+            background-color: #138496;
+            border-color: #117a8b;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    {% include 'header.html' %}
+
+    <!-- Navigation -->
+    {% include 'navigation.html' %}
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">
+                        <i class="fas fa-university"></i> Pension Plans
+                    </h1>
+                    <p class="lead mb-4">
+                        Secure your golden years with guaranteed monthly income. Build a comfortable retirement corpus with tax benefits and life coverage.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 mb-4">
+                        <div class="bg-white bg-opacity-20 rounded-pill px-3 py-2">
+                            <i class="fas fa-money-bill-wave"></i> Monthly Pension Income
+                        </div>
+                        <div class="bg-white bg-opacity-20 rounded-pill px-3 py-2">
+                            <i class="fas fa-balance-scale"></i> Tax Benefits (80CCC)
+                        </div>
+                        <div class="bg-white bg-opacity-20 rounded-pill px-3 py-2">
+                            <i class="fas fa-shield-alt"></i> Life Insurance Coverage
+                        </div>
+                    </div>
+                    <button class="btn btn-light btn-lg me-3" onclick="window.location.href='/premium-calculator/'">
+                        <i class="fas fa-calculator"></i> Calculate Pension
+                    </button>
+                    <button class="btn btn-outline-light btn-lg" onclick="applyForPensionPlan()">
+                        <i class="fas fa-file-signature"></i> Start Saving
+                    </button>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <img src="{% static 'images/pension-plans-hero.png' %}" alt="Pension Plans" class="img-fluid" style="max-height: 300px;" onerror="this.src='https://via.placeholder.com/400x300/a8edea/ffffff?text=Pension+Plans'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What are Pension Plans -->
+    <section class="pension-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">
+                        <i class="fas fa-question-circle"></i> What are Pension Plans?
+                    </h2>
+                    <p class="lead text-muted">Your pathway to a financially secure retirement</p>
+                </div>
+            </div>
+
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h3 class="text-primary mb-3">Retirement Income Security</h3>
+                    <p class="mb-3">
+                        Pension plans are specially designed insurance products that help you build a retirement corpus and provide guaranteed monthly income after retirement. They combine savings, investment, and life insurance in one comprehensive solution.
+                    </p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i> <strong>Monthly Pension:</strong> Guaranteed income after retirement</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i> <strong>Tax Benefits:</strong> Section 80CCC deductions up to ₹1.5 lakh</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i> <strong>Life Coverage:</strong> Protection during accumulation phase</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i> <strong>Flexible Options:</strong> Lump sum, annuity, or combination</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <div class="bg-light-primary rounded-3 p-4">
+                        <h5 class="text-primary mb-3">
+                            <i class="fas fa-lightbulb"></i> How Pension Plans Work
+                        </h5>
+                        <div class="mb-3">
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px; font-size: 14px; font-weight: bold;">1</div>
+                                <span class="ms-3">Choose plan and start paying premiums</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px; font-size: 14px; font-weight: bold;">2</div>
+                                <span class="ms-3">Build retirement corpus over time</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px; font-size: 14px; font-weight: bold;">3</div>
+                                <span class="ms-3">Get monthly pension from retirement age</span>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <div class="bg-info text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px; font-size: 14px; font-weight: bold;">4</div>
+                                <span class="ms-3">Spouse continues to receive pension</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Types of Pension Plans -->
+    <section class="bg-light py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">
+                        <i class="fas fa-list"></i> Types of Pension Plans
+                    </h2>
+                    <p class="lead text-muted">Choose the pension plan that matches your retirement goals</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="plan-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-calendar-check fa-2x me-3"></i>
+                            <h5 class="mb-0">Deferred Annuity Plan</h5>
+                        </div>
+                        <p class="mb-3">Pay premiums during working years and receive pension from retirement age. Ideal for long-term retirement planning.</p>
+                        <div class="row text-center mb-3">
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">60-65</h6>
+                                    <small>Pension Age</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">15-35</h6>
+                                    <small>Years Term</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">Life Long</h6>
+                                    <small>Pension</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-success">Most Popular</span>
+                            <button class="btn btn-light btn-sm" onclick="learnMore('Deferred Annuity')">
+                                <i class="fas fa-info-circle"></i> Learn More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <div class="plan-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-coins fa-2x me-3"></i>
+                            <h5 class="mb-0">Immediate Annuity Plan</h5>
+                        </div>
+                        <p class="mb-3">Invest lump sum amount and start receiving pension immediately. Perfect for those nearing retirement.</p>
+                        <div class="row text-center mb-3">
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">₹10L-1Cr</h6>
+                                    <small>Min Investment</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">Immediate</h6>
+                                    <small>Pension Start</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">5-7%</h6>
+                                    <small>Annual Return</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-info">For Seniors</span>
+                            <button class="btn btn-light btn-sm" onclick="learnMore('Immediate Annuity')">
+                                <i class="fas fa-info-circle"></i> Learn More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <div class="plan-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-chart-line fa-2x me-3"></i>
+                            <h5 class="mb-0">Unit Linked Pension Plan</h5>
+                        </div>
+                        <p class="mb-3">Market-linked pension plan with equity and debt fund options for higher potential returns.</p>
+                        <div class="row text-center mb-3">
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">8-12%</h6>
+                                    <small>Potential Returns</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">Flexible</h6>
+                                    <small>Premiums</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">Market</h6>
+                                    <small>Linked</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-warning text-dark">High Growth</span>
+                            <button class="btn btn-light btn-sm" onclick="learnMore('Unit Linked Pension')">
+                                <i class="fas fa-info-circle"></i> Learn More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <div class="plan-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-users fa-2x me-3"></i>
+                            <h5 class="mb-0">Joint Life Pension Plan</h5>
+                        </div>
+                        <p class="mb-3">Pension plan for couples providing income to both spouses. Continues payment to surviving spouse.</p>
+                        <div class="row text-center mb-3">
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">Couples</h6>
+                                    <small>Plan</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">100%</h6>
+                                    <small>Continuation</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="bg-white bg-opacity-20 rounded p-2">
+                                    <h6 class="mb-1">Joint</h6>
+                                    <small>Coverage</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-primary">Family Plan</span>
+                            <button class="btn btn-light btn-sm" onclick="learnMore('Joint Life Pension')">
+                                <i class="fas fa-info-circle"></i> Learn More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits of Pension Plans -->
+    <section class="pension-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">
+                        <i class="fas fa-star"></i> Benefits of Pension Plans
+                    </h2>
+                    <p class="lead text-muted">Why millions choose pension plans for retirement security</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card card p-4 text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-balance-scale fa-3x text-info"></i>
+                        </div>
+                        <h5 class="card-title">Tax Benefits</h5>
+                        <p class="card-text">Premiums paid qualify for tax deduction under Section 80CCC. Pension income is taxable but at concessional rates.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card card p-4 text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-shield-alt fa-3x text-success"></i>
+                        </div>
+                        <h5 class="card-title">Life Insurance Coverage</h5>
+                        <p class="card-text">Complete life insurance protection during the accumulation phase. Spouse continues to receive pension benefits.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card card p-4 text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-money-bill-wave fa-3x text-primary"></i>
+                        </div>
+                        <h5 class="card-title">Regular Income</h5>
+                        <p class="card-text">Guaranteed monthly pension income for life. No worry about outliving your savings in retirement.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card card p-4 text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-chart-line fa-3x text-warning"></i>
+                        </div>
+                        <h5 class="card-title">Market-Linked Options</h5>
+                        <p class="card-text">ULIP pension plans offer potential for higher returns through equity investments with controlled risk.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card card p-4 text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-clock fa-3x text-danger"></i>
+                        </div>
+                        <h5 class="card-title">Long-term Savings</h5>
+                        <p class="card-text">Systematic investment approach builds substantial retirement corpus over 15-35 years of contribution.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card card p-4 text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-heart fa-3x text-success"></i>
+                        </div>
+                        <h5 class="card-title">Peace of Mind</h5>
+                        <p class="card-text">Financial security in old age with guaranteed income. Focus on enjoying retirement without money worries.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pension Calculator Section -->
+    <section class="bg-light py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">
+                        <i class="fas fa-calculator"></i> Pension Calculator
+                    </h2>
+                    <p class="lead text-muted">Calculate your potential retirement income</p>
+                </div>
+            </div>
+
+            <div class="comparison-table">
+                <div class="comparison-header">
+                    <h4 class="mb-0">Monthly Pension Examples</h4>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Monthly Investment</th>
+                                <th>Investment Period</th>
+                                <th>Expected Pension*</th>
+                                <th>Total Corpus</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>₹5,000</td>
+                                <td>25 years</td>
+                                <td>₹25,000/month</td>
+                                <td>₹75 lakhs</td>
+                            </tr>
+                            <tr>
+                                <td>₹10,000</td>
+                                <td>25 years</td>
+                                <td>₹50,000/month</td>
+                                <td>₹1.5 crores</td>
+                            </tr>
+                            <tr>
+                                <td>₹15,000</td>
+                                <td>25 years</td>
+                                <td>₹75,000/month</td>
+                                <td>₹2.25 crores</td>
+                            </tr>
+                            <tr>
+                                <td>₹25,000</td>
+                                <td>25 years</td>
+                                <td>₹1,25,000/month</td>
+                                <td>₹3.75 crores</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-3 bg-light">
+                    <small class="text-muted">
+                        *Assumed 6% annual return. Actual pension depends on investment performance, annuity rates, and inflation.
+                        Calculations are indicative only. Contact advisor for personalized calculations.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="pension-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">
+                        <i class="fas fa-question-circle"></i> Frequently Asked Questions
+                    </h2>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="faq-item">
+                        <h6 class="text-primary mb-2">When can I start withdrawing pension?</h6>
+                        <p class="small mb-0">You can start receiving pension from age 50 onwards, but typically retirement age is 58-60 years. Early withdrawal may reduce pension amount.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h6 class="text-primary mb-2">What happens to my pension if I die?</h6>
+                        <p class="small mb-0">Your spouse or nominee continues to receive the pension amount. In joint life plans, the surviving spouse gets 100% of the pension.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h6 class="text-primary mb-2">Can I withdraw money before retirement?</h6>
+                        <p class="small mb-0">Partial withdrawals are allowed after 5 years for specific purposes like education or medical emergencies, subject to conditions.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="faq-item">
+                        <h6 class="text-primary mb-2">Is pension income taxable?</h6>
+                        <p class="small mb-0">Pension income is taxable under normal slab rates. However, commuted pension (lump sum) has concessional tax treatment.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h6 class="text-primary mb-2">Can I change my pension amount?</h6>
+                        <p class="small mb-0">Some plans allow you to increase or decrease pension amount at certain intervals. This may affect the total pension period.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h6 class="text-primary mb-2">What's the difference between NPS and pension plans?</h6>
+                        <p class="small mb-0">NPS is government scheme, while pension plans are insurance products. Pension plans offer life coverage and guaranteed income options.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="bg-info text-white py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h3 class="mb-3">Start Your Retirement Planning Today</h3>
+                    <p class="mb-4">Secure your financial future with guaranteed monthly pension. Early investment means more retirement income.</p>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <button class="btn btn-light btn-lg w-100" onclick="applyForPensionPlan()">
+                                <i class="fas fa-file-signature"></i> Get Free Quote
+                            </button>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <button class="btn btn-outline-light btn-lg w-100" onclick="window.location.href='/customer-service/'">
+                                <i class="fas fa-phone"></i> Talk to Expert
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <i class="fas fa-university fa-5x opacity-75"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Tilak Life Insurance</h5>
+                    <p>Life Insurance Corporation of India</p>
+                    <p>Securing your retirement future</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p><i class="fas fa-phone"></i> 1800-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> support@tilaklifeinsurance.com</p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2024 Tilak Life Insurance. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function applyForPensionPlan() {
+            alert(`Pension Plan Application\n\nThank you for choosing our Pension Plan!\n\nPlease provide the following details:\n• Full Name & Date of Birth\n• Annual Income\n• Retirement Age\n• Monthly Pension Required\n• Investment Amount\n\nContact us at:\n📞 1800-123-4567\n📧 support@tilaklifeinsurance.com\n\nOur retirement planning advisor will help you choose the perfect pension plan and calculate your requirements.`);
+        }
+
+        function learnMore(planType) {
+            let info = "";
+            switch(planType) {
+                case 'Deferred Annuity':
+                    info = "Deferred Annuity Plan: Pay premiums during working years and receive guaranteed monthly pension from retirement age. Ideal for long-term retirement planning with life insurance protection.";
+                    break;
+                case 'Immediate Annuity':
+                    info = "Immediate Annuity Plan: Invest lump sum amount and start receiving pension immediately. Perfect for those nearing retirement who want instant income.";
+                    break;
+                case 'Unit Linked Pension':
+                    info = "Unit Linked Pension: Market-linked pension plan with equity exposure for higher returns. Suitable for investors with higher risk appetite.";
+                    break;
+                case 'Joint Life Pension':
+                    info = "Joint Life Pension: Pension plan for couples ensuring income continues for both spouses. Provides security for married couples planning retirement together.";
+                    break;
+            }
+            alert(`${planType}\n\n${info}\n\nContact us for detailed information and personalized advice!`);
+        }
+    </script>
+</body>
+</html>

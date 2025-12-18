@@ -1,0 +1,462 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers - Tilak Life Insurance</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        .career-section {
+            padding: 60px 0;
+            background: white;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 3rem;
+        }
+        .job-card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        .job-card:hover {
+            transform: translateY(-5px);
+        }
+        .benefit-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            height: 100%;
+        }
+        .process-step {
+            position: relative;
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        .process-step::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid white;
+        }
+        .step-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 0 auto 1rem;
+        }
+        .text-primary { color: #007bff !important; }
+        .text-success { color: #28a745 !important; }
+        .text-info { color: #17a2b8 !important; }
+        .text-warning { color: #ffc107 !important; }
+        .bg-light-primary { background-color: #e3f2fd !important; }
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+        .btn-success {
+            background-color: #28a745;
+            border-color: #28a745;
+        }
+        .btn-success:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    {% include 'header.html' %}
+
+    <!-- Navigation -->
+    {% include 'navigation.html' %}
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">
+                        <i class="fas fa-rocket"></i> Shape Your Future With Us
+                    </h1>
+                    <p class="lead mb-4">
+                        Join India's leading life insurance company and be part of a team that touches millions of lives every day.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <div class="bg-white bg-opacity-20 rounded-pill px-3 py-2">
+                            <i class="fas fa-users"></i> 50,000+ Employees
+                        </div>
+                        <div class="bg-white bg-opacity-20 rounded-pill px-3 py-2">
+                            <i class="fas fa-map-marker-alt"></i> Pan India Presence
+                        </div>
+                        <div class="bg-white bg-opacity-20 rounded-pill px-3 py-2">
+                            <i class="fas fa-award"></i> Best Employer Award
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <img src="{% static 'images/career-hero.png' %}" alt="Career at Tilak Life" class="img-fluid" style="max-height: 300px;" onerror="this.src='https://via.placeholder.com/400x300/667eea/ffffff?text=Join+Our+Team'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Current Openings -->
+    <section class="career-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">
+                        <i class="fas fa-briefcase"></i> Current Openings
+                    </h2>
+                    <p class="lead text-muted">Explore exciting career opportunities across various domains</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Job Opening 1 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="job-card card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                <i class="fas fa-user-tie fa-2x text-primary"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">Development Officer</h5>
+                                <span class="badge bg-success">Entry Level</span>
+                            </div>
+                        </div>
+                        <p class="card-text">Business development role focusing on client acquisition and relationship management.</p>
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-map-marker-alt"></i> Multiple Locations<br>
+                                <i class="fas fa-rupee-sign"></i> ₹25,000 - ₹45,000/month<br>
+                                <i class="fas fa-graduation-cap"></i> Any Graduate
+                            </small>
+                        </div>
+                        <button class="btn btn-primary w-100" onclick="applyForJob('Development Officer')">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job Opening 2 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="job-card card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-info bg-opacity-10 rounded-circle p-3 me-3">
+                                <i class="fas fa-chart-line fa-2x text-info"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">Claims Manager</h5>
+                                <span class="badge bg-warning text-dark">Mid Level</span>
+                            </div>
+                        </div>
+                        <p class="card-text">Oversee claims processing and ensure timely settlement of insurance claims.</p>
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-map-marker-alt"></i> Mumbai, Delhi, Chennai<br>
+                                <i class="fas fa-rupee-sign"></i> ₹60,000 - ₹80,000/month<br>
+                                <i class="fas fa-graduation-cap"></i> MBA Finance/Insurance
+                            </small>
+                        </div>
+                        <button class="btn btn-info w-100" onclick="applyForJob('Claims Manager')">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job Opening 3 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="job-card card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+                                <i class="fas fa-code fa-2x text-success"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">IT Developer</h5>
+                                <span class="badge bg-info">Technical</span>
+                            </div>
+                        </div>
+                        <p class="card-text">Develop and maintain our digital platforms and customer-facing applications.</p>
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-map-marker-alt"></i> Pune, Bangalore, Hyderabad<br>
+                                <i class="fas fa-rupee-sign"></i> ₹70,000 - ₹1,20,000/month<br>
+                                <i class="fas fa-graduation-cap"></i> BE/BTech Computer Science
+                            </small>
+                        </div>
+                        <button class="btn btn-success w-100" onclick="applyForJob('IT Developer')">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job Opening 4 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="job-card card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-warning bg-opacity-10 rounded-circle p-3 me-3">
+                                <i class="fas fa-handshake fa-2x text-warning"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">Customer Service Executive</h5>
+                                <span class="badge bg-primary">Customer Facing</span>
+                            </div>
+                        </div>
+                        <p class="card-text">Handle customer inquiries and provide excellent service support.</p>
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-map-marker-alt"></i> All Major Cities<br>
+                                <i class="fas fa-rupee-sign"></i> ₹25,000 - ₹35,000/month<br>
+                                <i class="fas fa-graduation-cap"></i> Any Graduate
+                            </small>
+                        </div>
+                        <button class="btn btn-warning w-100" onclick="applyForJob('Customer Service Executive')">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job Opening 5 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="job-card card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-danger bg-opacity-10 rounded-circle p-3 me-3">
+                                <i class="fas fa-balance-scale fa-2x text-danger"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">Legal Advisor</h5>
+                                <span class="badge bg-secondary">Legal</span>
+                            </div>
+                        </div>
+                        <p class="card-text">Provide legal support and ensure compliance with insurance regulations.</p>
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-map-marker-alt"></i> Mumbai, Delhi<br>
+                                <i class="fas fa-rupee-sign"></i> ₹80,000 - ₹1,50,000/month<br>
+                                <i class="fas fa-graduation-cap"></i> LLB/LLM
+                            </small>
+                        </div>
+                        <button class="btn btn-danger w-100" onclick="applyForJob('Legal Advisor')">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job Opening 6 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="job-card card p-3">
+                        <div class="text-center">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-4 d-inline-block mb-3">
+                                <i class="fas fa-plus fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">More Opportunities</h5>
+                            <p class="card-text">We have openings in various departments including HR, Finance, Marketing, and more.</p>
+                            <button class="btn btn-outline-primary w-100" onclick="alert('Check back soon for more job openings! You can also send your resume to careers@tilaklifeinsurance.com')">
+                                <i class="fas fa-eye"></i> View All Jobs
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recruitment Process -->
+    <section class="bg-light py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">
+                        <i class="fas fa-route"></i> Our Recruitment Process
+                    </h2>
+                    <p class="lead text-muted">Simple and transparent hiring process</p>
+                </div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="process-step">
+                                <div class="step-number">1</div>
+                                <h5>Application</h5>
+                                <p>Submit your application through our online portal or email your resume</p>
+                                <small class="text-muted">Within 2 days response</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="process-step">
+                                <div class="step-number">2</div>
+                                <h5>Assessment</h5>
+                                <p>Written test and/or interview based on the role requirements</p>
+                                <small class="text-muted">Technical & aptitude tests</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="process-step">
+                                <div class="step-number">3</div>
+                                <h5>Final Interview</h5>
+                                <p>Personal interview with HR and department head</p>
+                                <small class="text-muted">Decision within 1 week</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="career-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">
+                        <i class="fas fa-star"></i> Why Join Tilak Life?
+                    </h2>
+                    <p class="lead text-muted">Comprehensive benefits and growth opportunities</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="benefit-card">
+                        <div class="mb-3">
+                            <i class="fas fa-rupee-sign fa-3x text-success"></i>
+                        </div>
+                        <h5>Competitive Salary</h5>
+                        <p class="small text-muted">Attractive compensation packages with performance-based incentives</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="benefit-card">
+                        <div class="mb-3">
+                            <i class="fas fa-shield-alt fa-3x text-primary"></i>
+                        </div>
+                        <h5>Insurance Coverage</h5>
+                        <p class="small text-muted">Comprehensive health and life insurance for you and your family</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="benefit-card">
+                        <div class="mb-3">
+                            <i class="fas fa-graduation-cap fa-3x text-info"></i>
+                        </div>
+                        <h5>Learning & Development</h5>
+                        <p class="small text-muted">Continuous training programs and career advancement opportunities</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="benefit-card">
+                        <div class="mb-3">
+                            <i class="fas fa-balance-scale fa-3x text-warning"></i>
+                        </div>
+                        <h5>Work-Life Balance</h5>
+                        <p class="small text-muted">Flexible working hours and generous leave policies</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Apply Section -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="bg-light-primary rounded-3 p-4 text-center">
+                        <h3 class="mb-3">Ready to Start Your Career Journey?</h3>
+                        <p class="mb-4">Send us your resume and we'll match you with the perfect opportunity</p>
+                        <div class="row justify-content-center">
+                            <div class="col-md-6">
+                                <form id="careerForm">
+                                    <div class="input-group mb-3">
+                                        <input type="email" class="form-control" id="careerEmail" placeholder="Enter your email" required>
+                                        <button class="btn btn-primary" type="submit">
+                                            <i class="fas fa-paper-plane"></i> Send Resume
+                                        </button>
+                                    </div>
+                                    <small class="text-muted">We'll contact you within 48 hours</small>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Tilak Life Insurance</h5>
+                    <p>Life Insurance Corporation of India</p>
+                    <p>Building careers, securing futures</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p><i class="fas fa-phone"></i> 1800-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> careers@tilaklifeinsurance.com</p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2024 Tilak Life Insurance. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function applyForJob(jobTitle) {
+            alert(`Thank you for your interest in the ${jobTitle} position!\n\nPlease send your resume to: careers@tilaklifeinsurance.com\n\nSubject: Application for ${jobTitle}\n\nWe will review your application and get back to you within 7 working days.`);
+        }
+
+        document.getElementById('careerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('careerEmail').value;
+
+            // Simulate form submission
+            alert(`Thank you! Your resume submission request has been noted.\n\nPlease send your resume to: careers@tilaklifeinsurance.com\n\nWe'll contact you at: ${email}\n\nBest regards,\nTilak Life Insurance HR Team`);
+
+            // Reset form
+            this.reset();
+        });
+    </script>
+</body>
+</html>

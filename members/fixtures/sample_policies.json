@@ -1,0 +1,38 @@
+[
+  {
+    "model": "members.policy",
+    "pk": 1,
+    "fields": {
+      "name": "Jeevan Anand",
+      "description": "A traditional endowment plan offering protection + savings.",
+      "image": "images/policy_jeevan_anand.jpg"
+    }
+  },
+  {
+    "model": "members.policy",
+    "pk": 2,
+    "fields": {
+      "name": "Jeevan Umang",
+      "description": "Pension-oriented plan for long-term income after retirement.",
+      "image": "images/policy_jeevan_umang.jpg"
+    }
+  },
+  {
+    "model": "members.policy",
+    "pk": 3,
+    "fields": {
+      "name": "Term Assurance Plan",
+      "description": "Pure protection term policy with flexible term options.",
+      "image": "images/policy_term.jpg"
+    }
+  },
+  {
+    "model": "members.policy",
+    "pk": 4,
+    "fields": {
+      "name": "Money Back Plan",
+      "description": "Periodic payouts combined with life cover.",
+      "image": "images/policy_money_back.jpg"
+    }
+  }
+]

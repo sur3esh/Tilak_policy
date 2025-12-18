@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Tilak Life Insurance</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .gallery-section {
+            padding: 60px 0;
+        }
+        .gallery-card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            margin-bottom: 1rem;
+            cursor: pointer;
+        }
+        .gallery-card:hover {
+            transform: translateY(-2px);
+        }
+        .gallery-img {
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px 10px 0 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    {% include 'header.html' %}
+
+    <!-- Navigation -->
+    {% include 'navigation.html' %}
+
+    <!-- Gallery Content -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h1 class="display-4 fw-bold text-primary">
+                        <i class="fas fa-images"></i> Our Gallery
+                    </h1>
+                    <p class="lead text-muted">Explore moments from Tilak Life Insurance events and activities</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Image Card 1 -->
+                <div class="col-md-4 mb-4">
+                    <div class="gallery-card card" onclick="openModal('https://picsum.photos/800/600?random=1')">
+                        <img src="https://picsum.photos/400/300?random=1" class="gallery-img" alt="Event 1">
+                        <div class="card-body">
+                            <h5 class="card-title">Company Event 1</h5>
+                            <p class="card-text small">Description of the event</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Image Card 2 -->
+                <div class="col-md-4 mb-4">
+                    <div class="gallery-card card" onclick="openModal('https://picsum.photos/800/600?random=2')">
+                        <img src="https://picsum.photos/400/300?random=2" class="gallery-img" alt="Event 2">
+                        <div class="card-body">
+                            <h5 class="card-title">Company Event 2</h5>
+                            <p class="card-text small">Description of the event</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Image Card 3 -->
+                <div class="col-md-4 mb-4">
+                    <div class="gallery-card card" onclick="openModal('https://picsum.photos/800/600?random=3')">
+                        <img src="https://picsum.photos/400/300?random=3" class="gallery-img" alt="Event 3">
+                        <div class="card-body">
+                            <h5 class="card-title">Company Event 3</h5>
+                            <p class="card-text small">Description of the event</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Add more cards as needed -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for image zoom -->
+    <div class="modal fade" id="imageModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body p-0">
+                    <img id="modalImage" src="" class="img-fluid" alt="Zoomed Image">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Tilak Life Insurance</h5>
+                    <p>Life Insurance Corporation of India</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p><i class="fas fa-phone"></i> 1800-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> support@tilaklifeinsurance.com</p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2024 Tilak Life Insurance. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function openModal(src) {
+            document.getElementById('modalImage').src = src;
+            new bootstrap.Modal(document.getElementById('imageModal')).show();
+        }
+    </script>
+</body>
+</html>

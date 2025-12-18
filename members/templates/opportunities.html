@@ -1,0 +1,491 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opportunities - Tilak Life Insurance</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        .opportunities-section {
+            padding: 60px 0;
+            background: white;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 3rem;
+        }
+        .opportunity-card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        .opportunity-card:hover {
+            transform: translateY(-5px);
+        }
+        .investment-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .partnership-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .business-card {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .stats-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .benefit-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #007bff;
+        }
+        .text-primary { color: #007bff !important; }
+        .text-success { color: #28a745 !important; }
+        .text-info { color: #17a2b8 !important; }
+        .text-warning { color: #ffc107 !important; }
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+        .btn-success {
+            background-color: #28a745;
+            border-color: #28a745;
+        }
+        .btn-success:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+        }
+        .btn-info {
+            background-color: #17a2b8;
+            border-color: #17a2b8;
+        }
+        .btn-info:hover {
+            background-color: #138496;
+            border-color: #117a8b;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    {% include 'header.html' %}
+
+    <!-- Navigation -->
+    {% include 'navigation.html' %}
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">
+                        <i class="fas fa-rocket"></i> Unlock Your Potential
+                    </h1>
+                    <p class="lead mb-4">
+                        Discover endless opportunities to grow, invest, and partner with India's leading life insurance company.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <div class="bg-white bg-opacity-20 rounded-pill px-3 py-2">
+                            <i class="fas fa-handshake"></i> Partnership Opportunities
+                        </div>
+                        <div class="bg-white bg-opacity-20 rounded-pill px-3 py-2">
+                            <i class="fas fa-chart-line"></i> Investment Options
+                        </div>
+                        <div class="bg-white bg-opacity-20 rounded-pill px-3 py-2">
+                            <i class="fas fa-users"></i> Business Growth
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <img src="{% static 'images/opportunities-hero.png' %}" alt="Opportunities at Tilak Life" class="img-fluid" style="max-height: 300px;" onerror="this.src='https://via.placeholder.com/400x300/ff6b6b/ffffff?text=Grow+With+Us'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Opportunities -->
+    <section class="opportunities-section">
+        <div class="container">
+            <!-- Business Opportunities -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="display-5 fw-bold text-center text-primary mb-5">
+                        <i class="fas fa-briefcase"></i> Business Opportunities
+                    </h2>
+                </div>
+            </div>
+
+            <div class="business-card">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <h3 class="mb-3">
+                            <i class="fas fa-user-tie"></i> Become a Development Officer
+                        </h3>
+                        <p class="mb-3 lead">
+                            Join our elite team of Development Officers and build a rewarding career in life insurance. Enjoy unlimited earning potential, flexible work hours, and comprehensive training.
+                        </p>
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <h4 class="text-warning mb-1">₹25,000+</h4>
+                                    <small>Monthly Income</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <h4 class="text-warning mb-1">Flexible</h4>
+                                    <small>Work Hours</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <h4 class="text-warning mb-1">Unlimited</h4>
+                                    <small>Growth Potential</small>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-light btn-lg" onclick="applyForOpportunity('Development Officer')">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                    <div class="col-lg-4 text-center">
+                        <i class="fas fa-user-tie fa-5x text-white opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Investment Opportunities -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="display-5 fw-bold text-center text-success mb-5">
+                        <i class="fas fa-chart-line"></i> Investment Opportunities
+                    </h2>
+                </div>
+            </div>
+
+            <div class="investment-card">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <h3 class="mb-3">
+                            <i class="fas fa-coins"></i> Smart Investment Solutions
+                        </h3>
+                        <p class="mb-3 lead">
+                            Invest in our market-linked policies and ULIPs for higher returns with life insurance protection. Choose from various investment funds and risk profiles.
+                        </p>
+                        <div class="row mb-3">
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <h4 class="text-warning mb-1">8-12%</h4>
+                                    <small>Avg Returns</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <h4 class="text-warning mb-1">Tax Free</h4>
+                                    <small>Benefits</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <h4 class="text-warning mb-1">Life Cover</h4>
+                                    <small>Included</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <h4 class="text-warning mb-1">Flexible</h4>
+                                    <small>Premiums</small>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-light btn-lg" onclick="investNow()">
+                            <i class="fas fa-calculator"></i> Calculate Returns
+                        </button>
+                    </div>
+                    <div class="col-lg-4 text-center">
+                        <i class="fas fa-chart-line fa-5x text-white opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Partnership Opportunities -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="display-5 fw-bold text-center text-info mb-5">
+                        <i class="fas fa-handshake"></i> Partnership Opportunities
+                    </h2>
+                </div>
+            </div>
+
+            <div class="partnership-card">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <h3 class="mb-3">
+                            <i class="fas fa-building"></i> Corporate Partnerships
+                        </h3>
+                        <p class="mb-3 lead">
+                            Partner with us for group insurance solutions, employee benefits, and corporate wellness programs. Ideal for companies with 50+ employees.
+                        </p>
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <h4 class="text-warning mb-1">50+</h4>
+                                    <small>Min Employees</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <h4 class="text-warning mb-1">Custom</h4>
+                                    <small>Solutions</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <h4 class="text-warning mb-1">Dedicated</h4>
+                                    <small>Manager</small>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-light btn-lg" onclick="contactPartnership()">
+                            <i class="fas fa-envelope"></i> Get Quote
+                        </button>
+                    </div>
+                    <div class="col-lg-4 text-center">
+                        <i class="fas fa-handshake fa-5x text-white opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Opportunities -->
+            <div class="row">
+                <div class="col-12">
+                    <h2 class="display-5 fw-bold text-center text-primary mb-5">
+                        <i class="fas fa-star"></i> More Opportunities
+                    </h2>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="opportunity-card card p-4">
+                        <div class="text-center mb-3">
+                            <i class="fas fa-graduation-cap fa-3x text-primary"></i>
+                        </div>
+                        <h5 class="card-title text-center">Educational Partnerships</h5>
+                        <p class="card-text">Partner with educational institutions for student insurance and career counseling programs.</p>
+                        <ul class="list-unstyled small mb-3">
+                            <li><i class="fas fa-check text-success"></i> Student Life Insurance</li>
+                            <li><i class="fas fa-check text-success"></i> Career Guidance</li>
+                            <li><i class="fas fa-check text-success"></i> Campus Tie-ups</li>
+                        </ul>
+                        <button class="btn btn-primary w-100" onclick="contactOpportunity('Educational Partnerships')">
+                            <i class="fas fa-info-circle"></i> Learn More
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                    <div class="opportunity-card card p-4">
+                        <div class="text-center mb-3">
+                            <i class="fas fa-heartbeat fa-3x text-danger"></i>
+                        </div>
+                        <h5 class="card-title text-center">Healthcare Tie-ups</h5>
+                        <p class="card-text">Collaborate with hospitals and healthcare providers for comprehensive health insurance solutions.</p>
+                        <ul class="list-unstyled small mb-3">
+                            <li><i class="fas fa-check text-success"></i> Hospital Networks</li>
+                            <li><i class="fas fa-check text-success"></i> Cashless Treatment</li>
+                            <li><i class="fas fa-check text-success"></i> Wellness Programs</li>
+                        </ul>
+                        <button class="btn btn-danger w-100" onclick="contactOpportunity('Healthcare Tie-ups')">
+                            <i class="fas fa-info-circle"></i> Learn More
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                    <div class="opportunity-card card p-4">
+                        <div class="text-center mb-3">
+                            <i class="fas fa-users fa-3x text-success"></i>
+                        </div>
+                        <h5 class="card-title text-center">NGO Collaborations</h5>
+                        <p class="card-text">Work together with NGOs for community development and social impact insurance programs.</p>
+                        <ul class="list-unstyled small mb-3">
+                            <li><i class="fas fa-check text-success"></i> Social Impact</li>
+                            <li><i class="fas fa-check text-success"></i> Community Programs</li>
+                            <li><i class="fas fa-check text-success"></i> Micro Insurance</li>
+                        </ul>
+                        <button class="btn btn-success w-100" onclick="contactOpportunity('NGO Collaborations')">
+                            <i class="fas fa-info-circle"></i> Learn More
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Benefits Section -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="bg-light rounded-3 p-4">
+                        <h3 class="text-center text-primary mb-4">
+                            <i class="fas fa-gift"></i> Why Partner With Tilak Life?
+                        </h3>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="benefit-item">
+                                    <h6 class="text-primary mb-2">
+                                        <i class="fas fa-shield-alt"></i> Trusted Brand
+                                    </h6>
+                                    <p class="small mb-0">70+ years of trust and reliability in the insurance industry</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="benefit-item">
+                                    <h6 class="text-primary mb-2">
+                                        <i class="fas fa-globe"></i> Pan India Network
+                                    </h6>
+                                    <p class="small mb-0">500+ branches and 10,000+ service points across India</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="benefit-item">
+                                    <h6 class="text-primary mb-2">
+                                        <i class="fas fa-award"></i> Award Winning
+                                    </h6>
+                                    <p class="small mb-0">Multiple awards for customer service and innovation</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="benefit-item">
+                                    <h6 class="text-primary mb-2">
+                                        <i class="fas fa-headset"></i> 24/7 Support
+                                    </h6>
+                                    <p class="small mb-0">Round-the-clock customer and partner support</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="benefit-item">
+                                    <h6 class="text-primary mb-2">
+                                        <i class="fas fa-chart-line"></i> Growth Opportunity
+                                    </h6>
+                                    <p class="small mb-0">Continuous training and development programs</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="benefit-item">
+                                    <h6 class="text-primary mb-2">
+                                        <i class="fas fa-hand-holding-usd"></i> Lucrative Commissions
+                                    </h6>
+                                    <p class="small mb-0">Competitive commission structure and incentives</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="stats-card">
+                        <h3 class="text-primary mb-3">
+                            <i class="fas fa-envelope"></i> Ready to Get Started?
+                        </h3>
+                        <p class="mb-4">Contact our Business Development team to explore partnership opportunities</p>
+                        <div class="row justify-content-center">
+                            <div class="col-md-8">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <button class="btn btn-primary w-100" onclick="contactOpportunity('Business Development')">
+                                            <i class="fas fa-phone"></i> Call: 1800-123-4567
+                                        </button>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <button class="btn btn-success w-100" onclick="window.location.href='mailto:opportunities@tilaklifeinsurance.com'">
+                                            <i class="fas fa-envelope"></i> Email Us
+                                        </button>
+                                    </div>
+                                </div>
+                                <p class="small text-muted text-center mt-3">
+                                    Our team will contact you within 24 hours to discuss your specific requirements.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Tilak Life Insurance</h5>
+                    <p>Life Insurance Corporation of India</p>
+                    <p>Growing together, securing futures</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p><i class="fas fa-phone"></i> 1800-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> opportunities@tilaklifeinsurance.com</p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2024 Tilak Life Insurance. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function applyForOpportunity(opportunityType) {
+            alert(`Thank you for your interest in becoming a ${opportunityType}!\n\nPlease contact us at:\n📞 1800-123-4567\n📧 opportunities@tilaklifeinsurance.com\n\nOur team will guide you through the application process and provide all necessary training.\n\nBest regards,\nTilak Life Insurance Business Development Team`);
+        }
+
+        function investNow() {
+            window.location.href = '/premium-calculator/';
+        }
+
+        function contactPartnership() {
+            alert(`Corporate Partnership Inquiry\n\nPlease send us details about your organization:\n📧 opportunities@tilaklifeinsurance.com\n\nInclude:\n• Company name & size\n• Current employee benefits\n• Insurance requirements\n\nWe'll provide customized solutions within 48 hours.`);
+        }
+
+        function contactOpportunity(opportunityType) {
+            alert(`${opportunityType} Opportunity\n\nThank you for your interest!\n\nPlease contact us at:\n📞 1800-123-4567\n📧 opportunities@tilaklifeinsurance.com\n\nSubject: Inquiry about ${opportunityType}\n\nOur team will provide detailed information and next steps.`);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!-- Main Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+    <div class="container">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav w-100 justify-content-between">
+                <li class="nav-item"><a class="nav-link active" href="#"><i class="fas fa-home"></i> HOME</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'about_us' %}"><i class="fas fa-info-circle"></i> ABOUT US</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'policies' %}"><i class="fas fa-file-contract"></i> POLICIES</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'new_policies' %}"><i class="fas fa-plus-circle"></i> NEW POLICIES</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'premium_calculator' %}"><i class="fas fa-calculator"></i> PREMIUM CALCULATOR</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'customer_service' %}"><i class="fas fa-headset"></i> CUSTOMER SERVICES</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'branch_locator' %}"><i class="fas fa-map-marker-alt"></i> BRANCH LOCATOR</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Single Line Navigation for Policies and Gallery -->
+<div class="single-line-nav">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-center">
+            <a class="nav-link" href="{% url 'career' %}"><i class="fas fa-briefcase"></i> CAREER</a>
+            <a class="nav-link" href="{% url 'gallery' %}"><i class="fas fa-images"></i> GALLERY</a>
+            <a class="nav-link" href="{% url 'opportunities' %}"><i class="fas fa-bullseye"></i> OPPORTUNITIES</a>
+            <a class="nav-link" href="{% url 'term_insurance' %}"><i class="fas fa-shield-alt"></i> TERM INSURANCE</a>
+            <a class="nav-link" href="{% url 'endowment_plans' %}"><i class="fas fa-hand-holding-usd"></i> ENDOWMENT PLANS</a>
+            <a class="nav-link" href="{% url 'pension_plans' %}"><i class="fas fa-university"></i> PENSION PLANS</a>
+            <a class="nav-link" href="{% url 'health_plans' %}"><i class="fas fa-stethoscope"></i> HEALTH PLANS</a>
+            <a class="nav-link" href="{% url 'child_plans' %}"><i class="fas fa-child"></i> CHILD PLANS</a>
+        </div>
+    </div>
+</div>
+
+

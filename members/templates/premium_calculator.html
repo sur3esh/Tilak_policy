@@ -1,0 +1,368 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Calculator - Tilak Life Insurance</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        .calculator-section {
+            padding: 60px 0;
+            background: white;
+        }
+        .calculator-card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+        }
+        .result-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+        }
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+        .btn-calculate {
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+        .btn-calculate:hover {
+            background: linear-gradient(45deg, #0056b3, #004085);
+            transform: translateY(-2px);
+        }
+        .premium-result {
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .info-card {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+        }
+        .text-primary { color: #007bff !important; }
+        .text-success { color: #28a745 !important; }
+        .bg-dark { background-color: #343a40 !important; }
+        .text-light { color: #f8f9fa !important; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    {% include 'header.html' %}
+
+    <!-- Navigation -->
+    {% include 'navigation.html' %}
+
+    <!-- Premium Calculator Content -->
+    <section class="calculator-section py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h1 class="display-4 fw-bold text-primary">
+                        <i class="fas fa-calculator"></i> Premium Calculator
+                    </h1>
+                    <p class="lead text-muted">Calculate your life insurance premium instantly with our advanced calculator</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Calculator Form -->
+                <div class="col-lg-8 mb-4">
+                    <div class="calculator-card card p-4">
+                        <h3 class="card-title mb-4 text-center">
+                            <i class="fas fa-clipboard-list text-primary"></i> Policy Details
+                        </h3>
+
+                        <form id="premiumForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="policyType" class="form-label fw-bold">
+                                        <i class="fas fa-file-contract text-primary"></i> Policy Type
+                                    </label>
+                                    <select class="form-select" id="policyType" required>
+                                        <option value="">Select Policy Type</option>
+                                        <option value="term">Term Life Insurance</option>
+                                        <option value="endowment">Endowment Plan</option>
+                                        <option value="moneyback">Money Back Plan</option>
+                                        <option value="ulip">Unit Linked Insurance Plan (ULIP)</option>
+                                        <option value="pension">Pension Plan</option>
+                                        <option value="child">Child Plan</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="age" class="form-label fw-bold">
+                                        <i class="fas fa-birthday-cake text-primary"></i> Age (Years)
+                                    </label>
+                                    <input type="number" class="form-control" id="age" min="18" max="65" placeholder="Enter your age" required>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="sumAssured" class="form-label fw-bold">
+                                        <i class="fas fa-rupee-sign text-primary"></i> Sum Assured (₹)
+                                    </label>
+                                    <input type="number" class="form-control" id="sumAssured" min="100000" step="50000" placeholder="e.g., 1000000" required>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="policyTerm" class="form-label fw-bold">
+                                        <i class="fas fa-calendar-alt text-primary"></i> Policy Term (Years)
+                                    </label>
+                                    <input type="number" class="form-control" id="policyTerm" min="5" max="40" placeholder="e.g., 20" required>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="paymentMode" class="form-label fw-bold">
+                                        <i class="fas fa-credit-card text-primary"></i> Payment Mode
+                                    </label>
+                                    <select class="form-select" id="paymentMode" required>
+                                        <option value="">Select Payment Mode</option>
+                                        <option value="yearly">Yearly</option>
+                                        <option value="halfyearly">Half-Yearly</option>
+                                        <option value="quarterly">Quarterly</option>
+                                        <option value="monthly">Monthly</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="smoking" class="form-label fw-bold">
+                                        <i class="fas fa-smoking text-primary"></i> Smoking Habit
+                                    </label>
+                                    <select class="form-select" id="smoking" required>
+                                        <option value="">Select</option>
+                                        <option value="no">Non-Smoker</option>
+                                        <option value="yes">Smoker</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="text-center mt-4">
+                                <button type="button" class="btn btn-calculate btn-lg" onclick="calculatePremium()">
+                                    <i class="fas fa-calculator"></i> Calculate Premium
+                                </button>
+                                <button type="reset" class="btn btn-outline-secondary btn-lg ms-3">
+                                    <i class="fas fa-redo"></i> Reset
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="col-lg-4">
+                    <div class="result-card card p-4 text-white mb-4" id="resultsCard" style="display: none;">
+                        <h4 class="card-title text-center mb-3">
+                            <i class="fas fa-chart-line"></i> Premium Details
+                        </h4>
+
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Annual Premium:</span>
+                                <span id="annualPremium" class="premium-result">₹0</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span id="paymentLabel">Monthly Premium:</span>
+                                <span id="installmentPremium" class="fw-bold">₹0</span>
+                            </div>
+                        </div>
+
+                        <hr class="my-3">
+
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between">
+                                <small>Total Premium ({{paymentMode}}):</small>
+                                <small id="totalPremium">₹0</small>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <button class="btn btn-light btn-sm" onclick="printResults()">
+                                <i class="fas fa-print"></i> Print
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="info-card card p-3">
+                        <h5 class="card-title text-primary">
+                            <i class="fas fa-info-circle"></i> Important Notes
+                        </h5>
+                        <ul class="list-unstyled small mb-0">
+                            <li class="mb-2"><i class="fas fa-check text-success"></i> Premium rates are indicative</li>
+                            <li class="mb-2"><i class="fas fa-check text-success"></i> Actual rates may vary based on health</li>
+                            <li class="mb-2"><i class="fas fa-check text-success"></i> Medical examination may be required</li>
+                            <li class="mb-2"><i class="fas fa-check text-success"></i> Contact agent for exact quote</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Information -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="h4 mb-4 text-center text-primary">
+                                <i class="fas fa-question-circle"></i> Understanding Premium Calculation
+                            </h3>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <div class="text-center">
+                                        <i class="fas fa-user fa-2x text-primary mb-2"></i>
+                                        <h6>Age Factor</h6>
+                                        <p class="small">Premium increases with age due to higher risk</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="text-center">
+                                        <i class="fas fa-rupee-sign fa-2x text-success mb-2"></i>
+                                        <h6>Sum Assured</h6>
+                                        <p class="small">Higher coverage amount means higher premium</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="text-center">
+                                        <i class="fas fa-calendar fa-2x text-info mb-2"></i>
+                                        <h6>Policy Term</h6>
+                                        <p class="small">Longer term spreads premium over more years</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Tilak Life Insurance</h5>
+                    <p>Life Insurance Corporation of India</p>
+                    <p>Smart insurance solutions</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p><i class="fas fa-phone"></i> 1800-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> support@tilaklifeinsurance.com</p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2024 Tilak Life Insurance. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let paymentMode = 'yearly'; // Default payment mode
+
+        function calculatePremium() {
+            const policyType = document.getElementById('policyType').value;
+            const age = parseInt(document.getElementById('age').value);
+            const sumAssured = parseInt(document.getElementById('sumAssured').value);
+            const policyTerm = parseInt(document.getElementById('policyTerm').value);
+            const paymentModeVal = document.getElementById('paymentMode').value;
+            const smoking = document.getElementById('smoking').value;
+
+            if (!policyType || !age || !sumAssured || !policyTerm || !paymentModeVal || !smoking) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Basic premium calculation logic (simplified for demo)
+            let baseRate = getBaseRate(policyType, age, smoking);
+            let annualPremium = (sumAssured * baseRate / 1000) * (policyTerm / 20);
+
+            // Adjust for sum assured
+            if (sumAssured > 500000) {
+                annualPremium *= 1.2;
+            }
+
+            // Adjust for smoking
+            if (smoking === 'yes') {
+                annualPremium *= 1.5;
+            }
+
+            paymentMode = paymentModeVal;
+
+            let installmentPremium;
+            switch(paymentModeVal) {
+                case 'monthly':
+                    installmentPremium = annualPremium / 12;
+                    break;
+                case 'quarterly':
+                    installmentPremium = annualPremium / 4;
+                    break;
+                case 'halfyearly':
+                    installmentPremium = annualPremium / 2;
+                    break;
+                default:
+                    installmentPremium = annualPremium;
+            }
+
+            // Display results
+            document.getElementById('annualPremium').textContent = '₹' + Math.round(annualPremium).toLocaleString('en-IN');
+            document.getElementById('installmentPremium').textContent = '₹' + Math.round(installmentPremium).toLocaleString('en-IN');
+            document.getElementById('totalPremium').textContent = '₹' + Math.round(annualPremium * policyTerm).toLocaleString('en-IN');
+            document.getElementById('paymentLabel').textContent = paymentModeVal.charAt(0).toUpperCase() + paymentModeVal.slice(1) + ' Premium:';
+            document.getElementById('resultsCard').style.display = 'block';
+
+            // Scroll to results
+            document.getElementById('resultsCard').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function getBaseRate(policyType, age, smoking) {
+            const rates = {
+                term: { nonsmoker: [2.5, 3.5, 5.0, 8.0, 12.0], smoker: [4.0, 6.0, 9.0, 15.0, 25.0] },
+                endowment: { nonsmoker: [4.0, 5.5, 7.5, 11.0, 16.0], smoker: [6.0, 8.5, 12.0, 18.0, 28.0] },
+                moneyback: { nonsmoker: [5.0, 7.0, 10.0, 14.0, 20.0], smoker: [7.5, 10.5, 15.0, 21.0, 30.0] },
+                ulip: { nonsmoker: [3.5, 4.5, 6.0, 9.0, 13.0], smoker: [5.5, 7.0, 9.5, 14.0, 20.0] },
+                pension: { nonsmoker: [6.0, 8.0, 11.0, 15.0, 22.0], smoker: [9.0, 12.0, 16.5, 22.5, 33.0] },
+                child: { nonsmoker: [4.5, 6.0, 8.5, 12.0, 17.0], smoker: [6.5, 8.5, 12.0, 17.0, 24.0] }
+            };
+
+            const ageGroup = Math.min(Math.floor((age - 18) / 10), 4);
+            const smokerRates = smoking === 'yes' ? rates[policyType].smoker : rates[policyType].nonsmoker;
+
+            return smokerRates[ageGroup];
+        }
+
+        function printResults() {
+            window.print();
+        }
+
+        // Update payment mode label when changed
+        document.getElementById('paymentMode').addEventListener('change', function() {
+            paymentMode = this.value;
+            const resultsCard = document.getElementById('resultsCard');
+            if (resultsCard.style.display !== 'none') {
+                document.getElementById('paymentLabel').textContent =
+                    this.value.charAt(0).toUpperCase() + this.value.slice(1) + ' Premium:';
+            }
+        });
+    </script>
+</body>
+</html>

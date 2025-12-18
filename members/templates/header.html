@@ -1,0 +1,46 @@
+{% load static %}
+<!-- Top Header -->
+<div class="top-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <div class="mission-statement">
+                    "Desh ke har nagrik tak life insurance pahunchana aur unke sapno ko suraksha ka kavach dena."
+                </div>
+            </div>
+            <div class="col-md-4 text-md-end timing">
+                <i class="far fa-clock"></i> Mon - Sat: 9:00 AM - 6:00 PM
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Header -->
+<header class="main-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-4">
+                <div class="logo-container">
+                    <img src="{% static 'images/image7.jpg' %}" alt="Tilak Life Insurance Logo" style="height:16px; width:auto; object-fit:contain; display:block; margin-bottom:4px;">
+                    <h1>TILAK<span>LIFE</span> Insurance</h1>
+                    <p>Life Insurance Corporation of India</p>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="contact-info">
+                    <p><i class="fas fa-headset"></i> Customer Care: 1800-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> support@tilaklifeinsurance.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Head Office: Mumbai, Maharashtra</p>
+                </div>
+            </div>
+            <div class="col-md-3 text-md-end">
+                <a class="btn btn-lic d-inline-flex align-items-center gap-2" href="{% url 'policies' %}">
+                    <i class="fas fa-cart-plus"></i>
+                    <span>Buy Policy Online</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+
